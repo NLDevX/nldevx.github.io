@@ -758,6 +758,7 @@ body:has(#loader) {
     justify-content: center;
     text-align: center;
     padding-block: 7rem 5rem;
+    padding-inline: var(--gutter);
     overflow: hidden;
 }
 
