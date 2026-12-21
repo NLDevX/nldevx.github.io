@@ -16,6 +16,10 @@ Chef de projet & développeur fullstack Laravel/PHP. Ce portfolio présente mon
 parcours, mes projets phares et mes services, et permet de me contacter en un
 formulaire.
 
+<p align="center">
+  <img src="assets/preview-devices.png" alt="Aperçu du portfolio sur ordinateur, tablette et mobile" width="760">
+</p>
+
 ## Fonctionnalités
 
 - **Design dark tech** : glassmorphisme, dégradés linéaires rouges, grilles bento,
