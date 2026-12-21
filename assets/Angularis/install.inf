@@ -1,0 +1,27 @@
+[Version]
+signature="$CHICAGO$"
+
+[DefaultInstall]
+CopyFiles = Scheme.Cur
+AddReg = Scheme.Reg
+
+[DestinationDirs]
+Scheme.Cur = 10,"Cursors\253529"
+
+[Scheme.Cur]
+Angularis - Link Select.cur
+Angularis Pointer.cur
+Angularis - Precision Select.cur
+Angularis - Horizontal Resize.cur
+Angularis - Vertical Resize.cur
+
+[Scheme.Reg]
+HKCU,"Control Panel\Cursors","Hand",,"%10%\Cursors\253529\Angularis - Link Select.cur"
+HKCU,"Control Panel\Cursors","Arrow",,"%10%\Cursors\253529\Angularis Pointer.cur"
+HKCU,"Control Panel\Cursors","Crosshair",,"%10%\Cursors\253529\Angularis - Precision Select.cur"
+HKCU,"Control Panel\Cursors","SizeWE",,"%10%\Cursors\253529\Angularis - Horizontal Resize.cur"
+HKCU,"Control Panel\Cursors","SizeNS",,"%10%\Cursors\253529\Angularis - Vertical Resize.cur"
+; The scheme: its name becomes the current scheme (the key's default value,
+; an empty value name), and it lists its cursors in the Pointers tab's order
+HKCU,"Control Panel\Cursors",,,"Angularis 253529"
+HKCU,"Control Panel\Cursors\Schemes","Angularis 253529",,"%10%\Cursors\253529\Angularis Pointer.cur,,,,%10%\Cursors\253529\Angularis - Precision Select.cur,,,,%10%\Cursors\253529\Angularis - Vertical Resize.cur,%10%\Cursors\253529\Angularis - Horizontal Resize.cur,,,,,%10%\Cursors\253529\Angularis - Link Select.cur,,"

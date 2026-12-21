@@ -1,0 +1,14 @@
+name = "portfolio-notify"
+main = "index.js"
+compatibility_date = "2026-01-01"
+
+# Les secrets (WHATSAPP_TOKEN, PHONE_NUMBER_ID, TWILIO_SID, TWILIO_TOKEN)
+# ne se mettent PAS ici : wrangler secret put <NOM>
+[vars]
+ALLOWED_ORIGIN = "https://nldevx.github.io"
+WHATSAPP_LANG = "fr"
+OWNER_TEMPLATE = "nouveau_contact"
+CLIENT_TEMPLATE = "accuse_reception"
+OWNER_WHATSAPP = "213783406026"
+# OWNER_SMS = "+213783406026"
+# TWILIO_FROM = "+1xxxxxxxxxx"

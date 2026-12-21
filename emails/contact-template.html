@@ -1,0 +1,141 @@
+<!--
+  Template EmailJS - Formulaire de contact du portfolio
+  Variables envoyées par js/main.js : {{name}} {{email}} {{subject}} {{message}}
+
+  Utilisation :
+  1. EmailJS > Email Templates > template_p8snnxo
+  2. Colle ce contenu dans "Content" (onglet HTML / code)
+  3. Sujet conseillé : [Portfolio] {{subject}} - {{name}}
+  4. Dans les réglages du template, mets "Reply To" = {{email}} :
+     répondre depuis ta boîte mail répondra directement à l'expéditeur.
+-->
+<!DOCTYPE html>
+<html lang="fr">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nouveau message - Portfolio</title>
+</head>
+
+<body style="margin:0; padding:0; background-color:#0a0a0d;">
+    <!-- Préheader caché -->
+    <div style="display:none; max-height:0; overflow:hidden; mso-hide:all;">{{name}} vous a écrit via votre
+        portfolio&nbsp;: {{subject}}</div>
+
+    <table role="presentation" width="100%" cellspacing="0" cellpadding="0" border="0"
+        style="background-color:#0a0a0d;">
+        <tr>
+            <td align="center" style="padding:32px 16px;">
+
+                <table role="presentation" width="600" cellspacing="0" cellpadding="0" border="0"
+                    style="width:100%; max-width:600px; background-color:#121216; border:1px solid #26262b; border-radius:14px; overflow:hidden;">
+
+                    <!-- Barre d'accent -->
+                    <tr>
+                        <td style="height:3px; line-height:3px; font-size:0; background-color:#ff2d20;">&nbsp;</td>
+                    </tr>
+
+                    <!-- En-tête -->
+                    <tr>
+                        <td style="padding:28px 28px 0 28px;">
+                            <table role="presentation" width="100%" cellspacing="0" cellpadding="0" border="0">
+                                <tr>
+                                    <td>
+                                        <img src="https://nldevx.github.io/assets/brands/nldev-logo-complet-clair.png"
+                                            alt="NLDEV" width="140"
+                                            style="display:block; border:0; width:140px; max-width:140px; height:auto;">
+                                    </td>
+                                </tr>
+                            </table>
+                        </td>
+                    </tr>
+
+                    <tr>
+                        <td style="padding:22px 28px;">
+                            <table role="presentation" width="100%" cellspacing="0" cellpadding="0" border="0">
+                                <tr>
+                                    <td style="border-top:1px solid #26262b; font-size:0; line-height:0;">&nbsp;</td>
+                                </tr>
+                            </table>
+                        </td>
+                    </tr>
+
+                    <!-- Expéditeur -->
+                    <tr>
+                        <td style="padding:0 28px;">
+                            <div
+                                style="font-family:'Courier New',monospace; font-size:11px; letter-spacing:1px; color:#fdd687; padding-bottom:4px;">
+                                DE</div>
+                            <div
+                                style="font-family:'Segoe UI',Helvetica,Arial,sans-serif; font-size:18px; font-size:clamp(16px, 4.5vw, 18px); font-weight:600; color:#f5f3ef; padding-bottom:2px;">
+                                {{name}}</div>
+                            <a href="mailto:{{email}}"
+                                style="font-family:'Segoe UI',Helvetica,Arial,sans-serif; font-size:14px; font-size:clamp(13px, 3.5vw, 14px); color:#ff7a6a; text-decoration:none;">{{email}}</a>
+                            <div
+                                style="font-family:'Courier New',monospace; font-size:11px; letter-spacing:1px; color:#fdd687; padding:12px 0 4px;">
+                                TÉLÉPHONE</div>
+                            <div
+                                style="font-family:'Segoe UI',Helvetica,Arial,sans-serif; font-size:14px; color:#f5f3ef;">
+                                {{phone}}</div>
+                        </td>
+                    </tr>
+
+                    <!-- Sujet -->
+                    <tr>
+                        <td style="padding:20px 28px 0 28px;">
+                            <div
+                                style="font-family:'Courier New',monospace; font-size:11px; letter-spacing:1px; color:#fdd687; padding-bottom:4px;">
+                                SUJET</div>
+                            <div
+                                style="font-family:'Segoe UI',Helvetica,Arial,sans-serif; font-size:16px; font-size:clamp(14px, 4vw, 16px); font-weight:600; color:#f5f3ef;">
+                                {{subject}}</div>
+                        </td>
+                    </tr>
+
+                    <!-- Message -->
+                    <tr>
+                        <td style="padding:20px 28px 0 28px;">
+                            <div
+                                style="font-family:'Courier New',monospace; font-size:11px; letter-spacing:1px; color:#fdd687; padding-bottom:8px;">
+                                MESSAGE</div>
+                            <div
+                                style="background-color:#0a0a0d; border-left:2px solid #ff2d20; border-radius:0 8px 8px 0; padding:16px 18px; font-family:'Segoe UI',Helvetica,Arial,sans-serif; font-size:15px; font-size:clamp(14px, 3.7vw, 15px); line-height:1.6; color:#d6d3cc; white-space:pre-line; word-wrap:break-word; overflow-wrap:break-word;">
+                                {{message}}</div>
+                        </td>
+                    </tr>
+
+                    <!-- CTA réponse -->
+                    <tr>
+                        <td style="padding:26px 28px 0 28px;">
+                            <table role="presentation" cellspacing="0" cellpadding="0" border="0">
+                                <tr>
+                                    <td style="background-color:#ff2d20; border-radius:8px;">
+                                        <a href="mailto:{{email}}"
+                                            style="display:inline-block; padding:11px 22px; font-family:'Segoe UI',Helvetica,Arial,sans-serif; font-size:14px; font-size:clamp(13px, 3.5vw, 14px); font-weight:600; color:#ffffff; text-decoration:none;">
+                                            Répondre à {{name}}</a>
+                                    </td>
+                                </tr>
+                            </table>
+                        </td>
+                    </tr>
+
+                    <!-- Pied de page -->
+                    <tr>
+                        <td style="padding:30px 28px 26px 28px;">
+                            <div style="border-top:1px solid #26262b; padding-top:18px; text-align:center;">
+                                <div
+                                    style="font-family:'Courier New',monospace; font-size:12px; letter-spacing:1px; color:#a7a49d;">
+                                    NLDEV · <a href="https://nldevx.github.io"
+                                        style="color:#fdd687; text-decoration:none;">nldevx.github.io</a></div>
+                            </div>
+                        </td>
+                    </tr>
+
+                </table>
+            </td>
+        </tr>
+    </table>
+</body>
+
+</html>

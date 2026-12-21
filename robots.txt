@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://nldevx.com/sitemap.xml
+Sitemap: https://nldevx.github.io/sitemap.xml

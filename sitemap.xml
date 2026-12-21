@@ -3,10 +3,10 @@
 
   <!-- Page d'accueil principale -->
   <url>
-    <loc>https://nldevx.com/</loc>
-    <lastmod>2025-11-17</lastmod>
+    <loc>https://nldevx.github.io/</loc>
+    <lastmod>2026-12-20</lastmod>
     <changefreq>monthly</changefreq>
     <priority>1.0</priority>
-    <xhtml:link rel="alternate" hreflang="fr" href="https://nldevx.com/" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://nldevx.github.io/" />
   </url>
 </urlset>
