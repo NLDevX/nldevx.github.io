@@ -46,8 +46,7 @@
         serviceId: 'service_2mwh0nj',
         templateId: 'template_p8snnxo',
         publicKey: 'dnch-bMlP6Y44qRHD',
-        autoReplyTemplateId: '', // template EmailJS FR (voir emails/auto-reply-fr.html)
-        notifyEndpoint: ''       // URL du Worker Cloudflare (voir worker/README.md)
+        autoReplyTemplateId: '' // template EmailJS FR (voir emails/auto-reply-fr.html)
     };
 
     /* ----------------------------------------------------------------------
@@ -578,27 +577,14 @@
             }
         },
 
-        /* Auto-réponse au client (FR) + notification courte (Worker) */
+        /* Auto-réponse au client (FR) */
         _notify(params) {
-            if (CONTACT.autoReplyTemplateId) {
-                emailjs.send(CONTACT.serviceId, CONTACT.autoReplyTemplateId, {
-                    name: params.name,
-                    email: params.email,
-                    subject: params.subject
-                }).catch((error) => console.warn('Auto-reply:', error));
-            }
-
-            if (CONTACT.notifyEndpoint) {
-                fetch(CONTACT.notifyEndpoint, {
-                    method: 'POST',
-                    headers: { 'Content-Type': 'application/json' },
-                    body: JSON.stringify({
-                        name: params.name,
-                        phone: params.phone,
-                        subject: params.subject
-                    })
-                }).catch((error) => console.warn('Notify:', error));
-            }
+            if (!CONTACT.autoReplyTemplateId) return;
+            emailjs.send(CONTACT.serviceId, CONTACT.autoReplyTemplateId, {
+                name: params.name,
+                email: params.email,
+                subject: params.subject
+            }).catch((error) => console.warn('Auto-reply:', error));
         },
 
         _showSuccess(submitBtn, label) {
