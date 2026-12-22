@@ -70,6 +70,23 @@
     };
 
     /* ----------------------------------------------------------------------
+       Événements GA4
+       ---------------------------------------------------------------------- */
+    const analytics = {
+        init() {
+            document.querySelectorAll('[data-track]').forEach((el) => {
+                el.addEventListener('click', () => {
+                    this.track(el.dataset.track, { location: el.closest('section')?.id || 'page' });
+                });
+            });
+        },
+
+        track(event, params = {}) {
+            if (typeof window.gtag === 'function') window.gtag('event', event, params);
+        }
+    };
+
+    /* ----------------------------------------------------------------------
        Internationalisation (fr / en / ar)
        ---------------------------------------------------------------------- */
     const i18n = {
@@ -84,7 +101,10 @@
             const lang = [fromUrl, stored].find((l) => LANGUAGES.includes(l)) || 'fr';
             this.apply(lang);
             document.querySelectorAll('[data-lang]').forEach((btn) => {
-                btn.addEventListener('click', () => this.apply(btn.dataset.lang));
+                btn.addEventListener('click', () => {
+                    this.apply(btn.dataset.lang);
+                    analytics.track('language_change', { language: btn.dataset.lang });
+                });
             });
         },
 
@@ -136,6 +156,66 @@
             else url.searchParams.set('lang', lang);
             history.replaceState(null, '', url);
             document.dispatchEvent(new CustomEvent('langchange', { detail: lang }));
+        }
+    };
+
+    /* ----------------------------------------------------------------------
+       Thème clair / sombre
+       ---------------------------------------------------------------------- */
+    const theme = {
+        init() {
+            this._setPressed(this.current());
+            document.querySelectorAll('[data-theme-toggle]').forEach((btn) => {
+                btn.addEventListener('click', (event) => this.toggle(event));
+            });
+            window.matchMedia('(prefers-color-scheme: light)').addEventListener('change', (event) => {
+                let stored = null;
+                try {
+                    stored = localStorage.getItem('theme');
+                } catch (_) { /* stockage indisponible */ }
+                if (!stored) this.apply(event.matches ? 'light' : 'dark', false);
+            });
+        },
+
+        current() {
+            return document.documentElement.dataset.theme === 'light' ? 'light' : 'dark';
+        },
+
+        toggle(event) {
+            this.apply(this.current() === 'light' ? 'dark' : 'light', true, event);
+        },
+
+        apply(next, animate, event) {
+            const commit = () => {
+                document.documentElement.dataset.theme = next;
+                try {
+                    localStorage.setItem('theme', next);
+                } catch (_) { /* stockage indisponible */ }
+                this._setPressed(next);
+                this._syncThemeColor();
+            };
+
+            if (!animate || !document.startViewTransition || prefersReducedMotion) {
+                commit();
+                return;
+            }
+
+            const x = event ? event.clientX : window.innerWidth / 2;
+            const y = event ? event.clientY : 0;
+            document.documentElement.style.setProperty('--vt-x', `${x}px`);
+            document.documentElement.style.setProperty('--vt-y', `${y}px`);
+            document.startViewTransition(commit);
+        },
+
+        _setPressed(value) {
+            document.querySelectorAll('[data-theme-toggle]').forEach((btn) => {
+                btn.setAttribute('aria-pressed', String(value === 'light'));
+            });
+        },
+
+        _syncThemeColor() {
+            const meta = document.querySelector('meta[name="theme-color"]');
+            if (meta) meta.setAttribute('content', this.current() === 'light' ? '#f6f4ef' : '#ff2d20');
         }
     };
 
@@ -375,7 +455,7 @@
             if (prefersReducedMotion) return;
 
             const characters = ['{', '}', '<', '>', '/', ';', '0', '1'];
-            const colors = ['#ff2d20', '#fdd687', '#f5f3ef'];
+            const colors = ['var(--red)', 'var(--gold)', 'var(--text)'];
 
             document.addEventListener('pointerdown', (event) => {
                 for (let i = 0; i < 8; i++) {
@@ -589,6 +669,7 @@
 
         _showSuccess(submitBtn, label) {
             this._showToast();
+            analytics.track('generate_lead', { method: 'contact_form' });
             if (label) label.textContent = i18n.t('form.sent');
             submitBtn?.classList.add('is-success');
             setTimeout(() => {
@@ -705,6 +786,8 @@
         util.updateCopyrightYear();
         loader.init();
         i18n.init();
+        analytics.init();
+        theme.init();
         navigation.init();
         animations.init();
         decor.init();
